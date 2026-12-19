@@ -1,0 +1,55 @@
+{
+  "name": "claude-oss-check",
+  "version": "0.1.0",
+  "description": "Check your public open-source work against the Claude for Open Source eligibility routes and generate a proof sheet for your application.",
+  "type": "module",
+  "bin": {
+    "claude-oss-check": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "dev": "tsx src/cli.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "claude",
+    "open-source",
+    "maintainers",
+    "eligibility",
+    "github",
+    "cli",
+    "anthropic"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hossainasdev/claude-oss-check.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Hossainasdev/claude-oss-check/issues"
+  },
+  "homepage": "https://github.com/Hossainasdev/claude-oss-check#readme",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
